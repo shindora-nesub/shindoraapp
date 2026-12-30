@@ -1,0 +1,6 @@
+{
+  "name": "ShinDora Nesub",
+  "description": "Aplikasi streaming dan info anime ShinDora Nesub",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">ShinDora Nesub</string>
+    <string name="nav_back">Kembali</string>
+    <string name="nav_forward">Maju</string>
+    <string name="nav_refresh">Segarkan</string>
+    <string name="nav_home">Beranda</string>
+    <string name="nav_share">Bagikan</string>
+    <string name="nav_browser">Buka di Browser</string>
+    <string name="offline_title">Koneksi Terputus</string>
+    <string name="offline_desc">Gagal memuat halaman ShindoraneSub. Periksa koneksi internet Anda dan coba lagi.</string>
+    <string name="retry_button">Coba Lagi</string>
+    <string name="exit_prompt">Tekan sekali lagi untuk keluar</string>
+</resources>
