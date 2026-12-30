@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ExitToApp
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material3.HorizontalDivider
@@ -45,6 +46,7 @@ fun WebViewBottomBar(
     isHome: Boolean,
     onBackClick: () -> Unit,
     onHomeClick: () -> Unit,
+    onExitClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Surface(
@@ -91,6 +93,16 @@ fun WebViewBottomBar(
                     modifier = Modifier
                         .weight(1f)
                         .testTag("nav_home_button")
+                )
+                BottomNavActionItem(
+                    icon = Icons.AutoMirrored.Rounded.ExitToApp,
+                    label = stringResource(R.string.nav_exit),
+                    enabled = true,
+                    highlighted = false,
+                    onClick = onExitClick,
+                    modifier = Modifier
+                        .weight(1f)
+                        .testTag("nav_exit_button")
                 )
             }
         }

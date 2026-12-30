@@ -9,5 +9,10 @@
     <string name="offline_title">Koneksi Terputus</string>
     <string name="offline_desc">Gagal memuat halaman ShindoraneSub. Periksa koneksi internet Anda dan coba lagi.</string>
     <string name="retry_button">Coba Lagi</string>
+    <string name="nav_exit">Keluar</string>
     <string name="exit_prompt">Tekan sekali lagi untuk keluar</string>
+    <string name="exit_dialog_title">Keluar Aplikasi</string>
+    <string name="exit_dialog_message">Yakin ingin menutup aplikasi ShinDora Nesub?</string>
+    <string name="exit_dialog_confirm">Keluar</string>
+    <string name="exit_dialog_cancel">Batal</string>
 </resources>

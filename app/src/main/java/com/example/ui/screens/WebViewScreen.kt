@@ -44,9 +44,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ExitToApp
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.WifiOff
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -55,6 +57,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -551,6 +554,7 @@ fun WebViewScreen(
     var lastBackPressTime by remember { mutableLongStateOf(0L) }
     var canGoBack by remember { mutableStateOf(false) }
     var currentUrl by remember { mutableStateOf(BASE_URL) }
+    var showExitDialog by remember { mutableStateOf(false) }
 
     val isHomePage = remember(currentUrl) {
         val normalized = currentUrl.trim().trimEnd('/').lowercase()
@@ -1057,6 +1061,21 @@ fun WebViewScreen(
                             Text(stringResource(R.string.retry_button))
                         }
                     }
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    TextButton(
+                        onClick = { showExitDialog = true },
+                        modifier = Modifier.testTag("offline_exit_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.ExitToApp,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(stringResource(R.string.nav_exit))
+                    }
                 }
             }
         }
@@ -1079,7 +1098,53 @@ fun WebViewScreen(
                     hasError = false
                     isLoading = true
                     webViewInstance?.loadUrl(BASE_URL)
+                },
+                onExitClick = {
+                    showExitDialog = true
                 }
+            )
+        }
+
+        if (showExitDialog) {
+            AlertDialog(
+                onDismissRequest = { showExitDialog = false },
+                icon = {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.ExitToApp,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                },
+                title = {
+                    Text(text = stringResource(R.string.exit_dialog_title))
+                },
+                text = {
+                    Text(text = stringResource(R.string.exit_dialog_message))
+                },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            showExitDialog = false
+                            onExitApp()
+                        },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.error,
+                            contentColor = MaterialTheme.colorScheme.onError
+                        ),
+                        modifier = Modifier.testTag("exit_dialog_confirm_button")
+                    ) {
+                        Text(stringResource(R.string.exit_dialog_confirm))
+                    }
+                },
+                dismissButton = {
+                    TextButton(
+                        onClick = { showExitDialog = false },
+                        modifier = Modifier.testTag("exit_dialog_cancel_button")
+                    ) {
+                        Text(stringResource(R.string.exit_dialog_cancel))
+                    }
+                },
+                modifier = Modifier.testTag("exit_confirmation_dialog")
             )
         }
     }
